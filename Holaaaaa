@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti💛 </title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: #fff8dc;
+}
+
+/* Pantalla inicial */
+#inicio {
+    background: linear-gradient(135deg, #FFD54F, #FFF176);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Partículas */
+.particula {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: flotar 8s infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-100px); }
+    100% { transform: translateY(0); }
+}
+
+/* Botón */
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Contenido */
+#contenido {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Carta */
+.carta {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    min-height: 120px;
+    text-align: left;
+}
+
+/* Flores */
+.flor {
+  position: fixed;
+  top: -50px;
+  animation: caer linear infinite;
+  z-index: 999;
+}
+
+@keyframes caer {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// FLORES (ahora sí con emojis aleatorios)
+function crearFlor() {
+  const flor = document.createElement("div");
+  flor.classList.add("flor");
+
+  const emojis = ["🌸", "🌼", "🌻","💐", "🏵️"];
+  flor.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+  flor.style.left = Math.random() * window.innerWidth + "px";
+  flor.style.animationDuration = (3 + Math.random() * 5) + "s";
+  flor.style.fontSize = (20 + Math.random() * 30) + "px";
+
+  document.body.appendChild(flor);
+
+  setTimeout(() => flor.remove(), 8000);
+}
+
+setInterval(crearFlor, 300);
+</script>
+
+<!-- INICIO -->
+<div id="inicio">
+    <h1>💛 Para ti 💛</h1>
+    <h1>Porque nunca quisiera que fueras espectadora🌻,</h1> 
+    <h1> y créme que siempre trataré de hacer algo diferente </h1>
+    <h1>Te amo mucho, y disfruta😳🥰😳</h1>
+    <button onclick="entrar()">
+        te amo, dale click a continuar rápido jijiji
+    </button>
+</div>
+
+<!-- CONTENIDO -->
+<div id="contenido">
+
+    <!-- PASO 1 -->
+    <div id="pantalla1">
+        <h2 id="contador"></h2>
+        <!-- Texto adicional -->
+    <div class="textoPantalla1">
+        <p>💛 Hola amor, este es un mensaje especial para ti:💛</p>
+        <p>Entonces te das cuenta que no es quiente mueve el piso, sino quien te centra🥰✨</p>
+        <p>No es quien te robe el corazón, sino quien te hace sentir lo que tienes de vuelta🥰✨</p>
+    </div>
+        <h2><img src="foto2.jpg" width="90%" style="max-width:500px; border-radius:15px;"></h2>
+        <button onclick="irPantalla(2)">Siguiente 💛</button>
+    </div>
+
+    <!-- PASO 2 -->
+    <div id="pantalla2" style="display:none;">
+        <img src="foto.jpg" width="90%" style="max-width:500px; border-radius:15px;">
+        <button onclick="irPantalla(3)">Siguiente 📸</button>
+    </div>
+
+    <!-- PASO 3 -->
+    <div id="pantalla3" style="display:none;">
+        <div class="carta">
+            <p id="texto"></p>
+        </div>
+        <button onclick="irPantalla(4)">Siguiente 💌</button>
+    </div>
+
+    <!-- PASO 4 -->
+    <div id="pantalla4" style="display:none;">
+        <h3>🎥 Un video para ti</h3>
+        <video controls width="90%" style="max-width:500px; border-radius:15px;">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+</div>
+
+<!-- Audios para cada pantalla + inicio -->
+<audio id="audioInicio" loop>
+  <source src="Audio1.mp3" type="audio/mpeg">
+</audio>
+<audio id="audio1" loop>
+    <source src="musica1.mp3" type="audio/mpeg">
+</audio>
+<audio id="audio2" loop>
+    <source src="musica2.mp3" type="audio/mpeg">
+</audio>
+<audio id="audio3" loop>
+    <source src="musica3.mp3" type="audio/mpeg">
+</audio>
+<audio id="audio4" loop>
+    <source src="musica4.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Partículas
+for(let i=0;i<25;i++){
+    let p = document.createElement("div");
+    p.className="particula";
+    p.style.left = Math.random()*100+"%";
+    p.style.top = Math.random()*100+"%";
+    p.style.background = `hsl(${Math.random()*360},70%,70%)`;
+    document.body.appendChild(p);
+}
+
+// Iniciar música de inicio al cargar página (puede bloquearse sin interacción)
+window.onload = () => {
+  const audioInicio = document.getElementById("audioInicio");
+  audioInicio.play().catch(() => {
+    // si no se puede por autoplay, esperará interacción
+  });
+}
+
+// Entrar
+function entrar(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("contenido").style.display="block";
+    document.body.style.overflow="auto";
+
+    // Pausar música inicio
+    const audioInicio = document.getElementById("audioInicio");
+    audioInicio.pause();
+    audioInicio.currentTime = 0;
+
+    // Reproducir música pantalla 1
+    reproducirAudio(1);
+
+    irPantalla(1);
+}
+
+// Cambiar pantallas
+function irPantalla(num) {
+    for (let i = 1; i <= 4; i++) {
+        document.getElementById("pantalla" + i).style.display = "none";
+    }
+    document.getElementById("pantalla" + num).style.display = "block";
+
+    reproducirAudio(num); // cambiar música según pantalla
+
+    if (num === 3) {
+        document.getElementById("texto").innerHTML = "";
+        i = 0;
+        escribirTexto();
+    }
+}
+
+// Control de música
+function reproducirAudio(num) {
+    // Detener todos los audios menos el inicio
+    for(let i=1; i<=4; i++) {
+        const audio = document.getElementById("audio"+i);
+        audio.pause();
+        audio.currentTime = 0;
+    }
+    const actual = document.getElementById("audio"+num);
+    if(actual) actual.play();
+}
+
+// Contador
+function calcularTiempo(){
+    const inicio = new Date("2024-12-17");
+    const hoy = new Date();
+
+    let años = hoy.getFullYear() - inicio.getFullYear();
+    let meses = hoy.getMonth() - inicio.getMonth();
+    let dias = hoy.getDate() - inicio.getDate();
+
+    if (dias < 0) { meses--; dias += 30; }
+    if (meses < 0) { años--; meses += 12; }
+
+    document.getElementById("contador").innerText =
+    `Llevamos ${años} años, ${meses} meses y ${dias} días juntos 💕`;
+}
+
+setInterval(calcularTiempo,1000);
+calcularTiempo();
+
+// Texto
+const mensaje = `Gracias por cada momento contigo. Eres lo mejor que me ha pasado. Cada día a tu lado es especial 💛 
+
+Las ganas de construir un futuro contigo cada vez se vuelven más fuertes........💛💛💛💛💛
+
+Porque eres la petición contestata amorcito 💓💝 Tu eres mi maeta👩🏼‍🎓👩🏼‍🏫 Permiteme ser el ingeniero que construya una vida juntos 👷🏼 
+
+
+Se que somos demasiados jóvenes 🧑🏻👱🏻‍♀️, pero la verdad yo si quiero que seas para toda mi vida mi amor 🥰🤭,
+
+quiero que te quedes a mi lado a pesar de todo🙌🔥💗💛 , se que habrá días buenos 💞, regulares, malos 💢 y te amo💞, 
+
+
+te amo en todos o universos 🌎☄️, te amor 3 Millones 🎇🌟✨
+
+
+PSDT. Pidiendo un deseo: "Deseo que jamás se te acebn las ganas de estar conmigo, porque yo te amo, de veras??? de veritas de veritas...😳🥺🥺`;
+
+let i = 0;
+
+function escribirTexto(){
+    if(i < mensaje.length){
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribirTexto, 40);
+    }
+}
+
+</script>
+
+</body>
+</html>
